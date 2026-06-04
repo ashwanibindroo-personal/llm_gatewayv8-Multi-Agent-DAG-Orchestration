@@ -1,0 +1,72 @@
+SESSION 8 — MULTI-AGENT DAG ORCHESTRATION — VOICEOVER TRACK
+(Continuous narration. Read at a calm pace; ~9 minutes.)
+
+In Session 7 my agent ran a strict loop. Look, decide, act, remember, repeat —
+one tool call per lap, and the whole history re-sent to the model every single
+time. It worked, but it was slow and it was wasteful.
+
+In Session 8 I replaced that loop with something better: a graph that the
+agent builds for itself. The Planner reads your question and draws a small map
+of work. Each box is a skill; each arrow means one step depends on another.
+And then the runtime runs every box whose inputs are ready at the same moment.
+Independent work happens in parallel instead of waiting in line.
+
+Let me show you the gateway first. It runs on port 8108, and for this session
+I added Anthropic's Claude as a worker provider, next to Gemini and Groq. A
+quick health check lists all three. Each skill is routed to a provider through
+a small config file — the thinking skills go to Claude, the critic goes to
+Groq — so a single run spreads work across more than one provider.
+
+Here's the smallest possible graph: I just say hello. The Planner makes two
+nodes, itself and a formatter, and we get a greeting. Two nodes, done.
+
+Now real web research. I ask about Claude Shannon. The Planner spins up a
+researcher that genuinely searches the web — and notice it also slipped in a
+Critic to check my "two sentences" instruction. The critic passes, and the
+formatter writes a clean two-sentence answer. That's the critic working as a
+quality gate.
+
+This next one is the headline. I ask for the populations of London, Paris, and
+Berlin, and which two are closest. Watch the graph fan out: three researchers,
+running at the same time, then a coder to compare the numbers, the sandbox to
+run that code, and a formatter. Seven nodes. Each researcher took about a
+minute — but because they ran together, the whole job finished in about eighty
+seconds, not three minutes.
+
+Let me prove that with the timestamps from a custom run — three landmark
+heights. The three researchers' time windows overlap; they really did run in
+parallel. Wall-clock, seventy-seven seconds. The same work one-at-a-time would
+be a hundred and eighty-four. That's a two-point-four-times speedup. But it
+can't reach three-times, and here's why: the planner, the coder, and the
+formatter still run in order — that's overhead you can never parallelise — and
+you always have to wait for the slowest single branch. That floor is Amdahl's
+law, and we're sitting right on it.
+
+Now grounding. Language models are bad at exact arithmetic. So instead of
+answering a math question, the Coder writes a small Python program, and the
+sandbox runs it. The answer you see — five hundred and six thousand, six
+hundred and four — was computed by a real program, not guessed by a model.
+
+Here's the self-correcting loop. I ask for a rewrite that is exactly eight
+words long. The critic checks the draft, fails it, and the orchestrator
+splices in a recovery Planner to try again — and you can watch it loop. And
+I'll be honest about something: the answer it finally accepted is actually ten
+words. The critic miscounted — because language models can't count reliably,
+the same weakness as arithmetic. The recovery machinery is perfect; it just
+shows that exact checks belong in code too.
+
+Finally, the new skill. I added a Verifier that checks a claim against
+evidence. I tell it revenue grew and offices opened, and ask whether the
+company became profitable. It correctly says: unsupported — growth doesn't
+prove profit. And the punchline is how I added it: only a config entry and a
+prompt file. Every Python file in the engine is byte-for-byte identical to the
+original. The orchestrator never learned the Verifier exists in code; it
+loaded it from data.
+
+One last thing — it's crash-safe. I kill a run halfway through, then resume it,
+and the completed planner is not repeated; only the interrupted work runs
+again, because state is saved to disk atomically after every step.
+
+So that's Session 8. A loop became a graph the agent builds for itself —
+parallel, groundable in real code, extensible as data, and resumable. Thanks
+for watching.

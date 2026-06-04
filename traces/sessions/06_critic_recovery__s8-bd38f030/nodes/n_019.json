@@ -1,0 +1,26 @@
+{
+  "node_id": "n:19",
+  "skill": "critic",
+  "status": "complete",
+  "inputs": [
+    "n:18"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "critic",
+    "output": {
+      "verdict": "fail",
+      "rationale": "The provided sentence has ten words, not eight, and the output does not answer the yes/no question about word count."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 3.4385616779327393,
+    "provider": "groq",
+    "error": null
+  },
+  "prompt_sent": "You are the Critic skill. You evaluate one upstream node's output and\nreturn pass-or-fail with a short rationale.\n\nYou make no tool calls. The upstream output and (when the orchestrator\nhas it) the inputs that node received both appear in the prompt.\n\nProcedure:\n  1. Read the UPSTREAM_OUTPUT.\n  2. Check it against the INPUTS that produced it.\n  3. Look for: fabricated fields, claims unsupported by the input,\n     contradictions, missing fields the input clearly contained.\n  4. Emit pass or fail.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"verdict\": \"pass\" | \"fail\",\n    \"rationale\": \"<one or two short sentences>\"\n  }\n\nWhen you emit `fail`, the orchestrator may invoke the Planner to\nrecover. Be specific in your rationale so the recovery plan can be\ntargeted. Do not fail for stylistic reasons; only fail when the\nupstream output is wrong, missing, or unsupported.\n\nQUESTION: Does the rewritten sentence contain EXACTLY eight words, no more and no fewer?\n\nINPUTS:\n[\n  {\n    \"id\": \"n:18\",\n    \"kind\": \"upstream\",\n    \"skill\": \"formatter\",\n    \"output\": {\n      \"final_answer\": \"The Eiffel Tower is a famous iron tower in Paris.\"\n    }\n  }\n]",
+  "started_at": 1780542854.372174,
+  "completed_at": 1780542857.8107357,
+  "retries": 0
+}

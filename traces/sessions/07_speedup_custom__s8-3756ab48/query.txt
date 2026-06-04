@@ -1,0 +1,1 @@
+Find the heights of the Eiffel Tower, the Statue of Liberty, and Big Ben, and tell me which two are closest in height.

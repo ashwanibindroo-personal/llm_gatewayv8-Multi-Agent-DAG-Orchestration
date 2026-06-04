@@ -1,0 +1,26 @@
+{
+  "node_id": "n:15",
+  "skill": "critic",
+  "status": "complete",
+  "inputs": [
+    "n:14"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "critic",
+    "output": {
+      "verdict": "fail",
+      "rationale": "The upstream output only summarizes the request and does not provide a rewritten sentence, so it cannot confirm an eight-word count."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 4.482900381088257,
+    "provider": "groq",
+    "error": null
+  },
+  "prompt_sent": "You are the Critic skill. You evaluate one upstream node's output and\nreturn pass-or-fail with a short rationale.\n\nYou make no tool calls. The upstream output and (when the orchestrator\nhas it) the inputs that node received both appear in the prompt.\n\nProcedure:\n  1. Read the UPSTREAM_OUTPUT.\n  2. Check it against the INPUTS that produced it.\n  3. Look for: fabricated fields, claims unsupported by the input,\n     contradictions, missing fields the input clearly contained.\n  4. Emit pass or fail.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"verdict\": \"pass\" | \"fail\",\n    \"rationale\": \"<one or two short sentences>\"\n  }\n\nWhen you emit `fail`, the orchestrator may invoke the Planner to\nrecover. Be specific in your rationale so the recovery plan can be\ntargeted. Do not fail for stylistic reasons; only fail when the\nupstream output is wrong, missing, or unsupported.\n\nQUESTION: Does the rewritten sentence contain exactly eight words? Count each word and confirm the total is 8.\n\nINPUTS:\n[\n  {\n    \"id\": \"n:14\",\n    \"kind\": \"upstream\",\n    \"skill\": \"summariser\",\n    \"output\": {\n      \"summary\": \"The user requests a rewrite of a sentence about the Eiffel Tower to be exactly eight words long, neither more nor fewer.\",\n      \"preserved_facts\": [\n        \"Task: rewrite a sentence\",\n        \"Constraint: exactly eight words\",\n        \"Original sentence subject: Eiffel Tower\",\n        \"Original sentence content: famous iron tower in Paris, France\"\n      ]\n    }\n  }\n]",
+  "started_at": 1780542839.2034638,
+  "completed_at": 1780542843.6863644,
+  "retries": 0
+}

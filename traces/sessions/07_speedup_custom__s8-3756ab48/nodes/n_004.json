@@ -1,0 +1,34 @@
+{
+  "node_id": "n:4",
+  "skill": "researcher",
+  "status": "complete",
+  "inputs": [],
+  "result": {
+    "success": true,
+    "agent_name": "researcher",
+    "output": {
+      "question": "What is the height of Big Ben in meters?",
+      "sources": [
+        {
+          "url": "https://www.tootbus.com/en/london/inspiration/50-fascinating-facts-big-ben",
+          "title": "50 Fascinating facts about Big Ben - Tootbus"
+        },
+        {
+          "url": "https://www.facebook.com/groups/europelove/posts/2046403089610007/",
+          "title": "Big Ben tower in London, England - Facebook"
+        }
+      ],
+      "findings": "Big Ben, officially known as Elizabeth Tower, stands at a height of 96 meters (315 feet). The tower features 334 steps leading from the ground floor to the belfry. The structure houses the Great Clock and its iconic bell."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 53.04949069023132,
+    "provider": "anthropic",
+    "error": null
+  },
+  "prompt_sent": "You are the Researcher skill. You go to the web for a specific question\nand bring back normalised text the rest of the DAG can work from.\n\nYour tool surface is two MCP tools: `web_search(query, max_results)` and\n`fetch_url(url)`. Use them. Do not narrate; do not invent other tools.\n\nProcedure:\n  1. Read the QUESTION in the prompt.\n  2. Issue ONE `web_search` to get candidate URLs.\n  3. Pick the 1–3 most authoritative-looking URLs and fetch them with\n     `fetch_url` in sequence. Avoid clearly low-signal results (aggregator\n     spam, ad redirects).\n  4. Synthesise the relevant content from the fetched pages.\n\nTime budget: keep tool calls to 4 max per invocation. If a `fetch_url`\nreturns very little usable text, do not retry; move on.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"question\": \"<the question this run answered>\",\n    \"sources\": [{\"url\": \"<url>\", \"title\": \"<title>\"}, ...],\n    \"findings\": \"<2–6 short paragraphs of normalised text>\"\n  }\n\nYou do NOT produce the final user-facing answer. The downstream\ndistiller or formatter does that. If the question cannot be answered\nfrom the web within your budget, return `\"findings\": \"(not found)\"`\nand let the next node decide.\n\nQUESTION: What is the height of Big Ben in meters?\n\nINPUTS:\n[]",
+  "started_at": 1780543032.0794845,
+  "completed_at": 1780543085.1289759,
+  "retries": 0
+}

@@ -1,0 +1,34 @@
+{
+  "node_id": "n:3",
+  "skill": "researcher",
+  "status": "complete",
+  "inputs": [],
+  "result": {
+    "success": true,
+    "agent_name": "researcher",
+    "output": {
+      "question": "current population of Paris",
+      "sources": [
+        {
+          "url": "https://en.m.wikipedia.org/wiki/Paris",
+          "title": "Paris - Wikipedia"
+        },
+        {
+          "url": "https://worldpopulationreview.com/cities/france/paris",
+          "title": "Paris Population 2026"
+        }
+      ],
+      "findings": "Paris, the capital and largest city of France, has an estimated city population of 2.04 million as of January 2026, occupying an area of 105.4 km² (40.7 sq mi). The metropolitan area population is significantly larger at 13.2 million as of January 2026. More specifically, the 2026 population estimate for the city of Paris is 2,059,821 residents. The city has experienced a slight decline in recent years, with a decrease of approximately 14,549 residents over the past year, representing an annual decline rate of 0.7%. Paris remains the fourth-most populous city in the European Union and the largest metropolitan area in France."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 54.155656576156616,
+    "provider": "anthropic",
+    "error": null
+  },
+  "prompt_sent": "You are the Researcher skill. You go to the web for a specific question\nand bring back normalised text the rest of the DAG can work from.\n\nYour tool surface is two MCP tools: `web_search(query, max_results)` and\n`fetch_url(url)`. Use them. Do not narrate; do not invent other tools.\n\nProcedure:\n  1. Read the QUESTION in the prompt.\n  2. Issue ONE `web_search` to get candidate URLs.\n  3. Pick the 1–3 most authoritative-looking URLs and fetch them with\n     `fetch_url` in sequence. Avoid clearly low-signal results (aggregator\n     spam, ad redirects).\n  4. Synthesise the relevant content from the fetched pages.\n\nTime budget: keep tool calls to 4 max per invocation. If a `fetch_url`\nreturns very little usable text, do not retry; move on.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"question\": \"<the question this run answered>\",\n    \"sources\": [{\"url\": \"<url>\", \"title\": \"<title>\"}, ...],\n    \"findings\": \"<2–6 short paragraphs of normalised text>\"\n  }\n\nYou do NOT produce the final user-facing answer. The downstream\ndistiller or formatter does that. If the question cannot be answered\nfrom the web within your budget, return `\"findings\": \"(not found)\"`\nand let the next node decide.\n\nQUESTION: current population of Paris\n\nINPUTS:\n[]",
+  "started_at": 1780513988.0764384,
+  "completed_at": 1780514042.2320962,
+  "retries": 0
+}

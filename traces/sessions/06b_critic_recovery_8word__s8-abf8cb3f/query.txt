@@ -1,0 +1,1 @@
+Write a description of the Eiffel Tower that is EXACTLY 8 words long. The answer must contain exactly eight words, no more, no fewer.

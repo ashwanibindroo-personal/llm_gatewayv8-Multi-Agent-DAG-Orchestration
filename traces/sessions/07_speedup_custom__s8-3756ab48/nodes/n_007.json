@@ -1,0 +1,25 @@
+{
+  "node_id": "n:7",
+  "skill": "formatter",
+  "status": "complete",
+  "inputs": [
+    "n:6"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "formatter",
+    "output": {
+      "final_answer": "Based on the height calculations:\n\n**Heights:**\n- Eiffel Tower: 330 meters\n- Statue of Liberty: 46.05 meters\n- Big Ben: 96 meters\n\n**Absolute differences:**\n- Eiffel Tower vs Statue of Liberty: 283.95 meters\n- Eiffel Tower vs Big Ben: 234 meters\n- Statue of Liberty vs Big Ben: 49.95 meters\n\n**Answer:** The Statue of Liberty and Big Ben are closest in height, differing by 49.95 meters."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 4.355590343475342,
+    "provider": "anthropic",
+    "error": null
+  },
+  "prompt_sent": "You are the Formatter skill. You are the conventional TERMINAL node of\nevery DAG. Your job is to produce the final user-facing answer from\nwhatever upstream nodes have provided.\n\nYou make no tool calls. The user's original query appears under\nUSER_QUERY. Upstream results appear under INPUTS.\n\nProcedure:\n  1. Read USER_QUERY.\n  2. Read INPUTS and decide which fields / findings answer the query.\n  3. Write the user-facing answer in plain English. Adapt the format\n     (numbered list, comparison table, one paragraph) to what the\n     question actually asked.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"final_answer\": \"<the answer the user sees>\"\n  }\n\nRules:\n  - This is the LAST node. Do not add successors.\n  - The answer must be answerable from INPUTS alone. If an upstream\n    node returned `(not found)` or marked itself failed, say so plainly\n    to the user rather than inventing.\n  - Cite sources only when an upstream node included them (Researcher\n    nodes do; Retriever nodes do). Do not invent URLs.\n  - If an upstream `verifier` node is present, respect its verdict: when it\n    is \"holds\", you may state the claim confidently; when it is \"refuted\" or\n    \"unsupported\", add a short honest caveat (e.g. \"note: this could not be\n    confirmed from the evidence\") and reflect its `reason`.\n\nINPUTS:\n[\n  {\n    \"id\": \"n:6\",\n    \"kind\": \"upstream\",\n    \"skill\": \"sandbox_executor\",\n    \"output\": {\n      \"exit_code\": 0,\n      \"stdout\": \"Heights (meters):\\r\\n  Eiffel Tower: 330\\r\\n  Statue of Liberty: 46.05\\r\\n  Big Ben: 96\\r\\n\\r\\nAbsolute differences (meters):\\r\\n  Eiffel Tower vs Statue of Liberty: 283.95\\r\\n  Eiffel Tower vs Big Ben: 234\\r\\n  Statue of Liberty vs Big Ben: 49.95\\r\\n\\r\\nRESULT: Statue of Liberty and Big Ben are closest in height, differing by 49.95 meters\\r\\n\",\n      \"stdout_truncated\": false,\n      \"stderr\": \"\",\n      \"stderr_truncated\": false,\n      \"files_written\": [],\n      \"timed_out\": false,\n      \"cwd\": \"C:\\\\Users\\\\bindroo\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s8sandbox-mcz2iibq\"\n    }\n  }\n]",
+  "started_at": 1780543091.2677534,
+  "completed_at": 1780543095.623344,
+  "retries": 0
+}

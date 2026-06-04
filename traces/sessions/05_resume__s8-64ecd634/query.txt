@@ -1,0 +1,1 @@
+Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.

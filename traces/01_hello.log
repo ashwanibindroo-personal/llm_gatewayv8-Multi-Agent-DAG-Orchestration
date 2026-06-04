@@ -1,0 +1,13 @@
+
+══════════════════════════════════════════════════════════════════════════════
+session s8-d3988b38  ─  query: Say hello in one short sentence.
+══════════════════════════════════════════════════════════════════════════════
+[memory.read] 3 hit(s) visible to every skill this run
+[memory.remember] classifier failed (HTTPStatusError("Server error '502 Bad Gateway' for url 'http://localhost:8108/v1/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502")); falling back to fact-write
+[n:1] planner            complete (4.3s)
+[n:2] formatter          complete (4.0s)
+
+══════════════════════════════════════════════════════════════════════════════
+FINAL: Hello! How can I help you today?
+══════════════════════════════════════════════════════════════════════════════
+

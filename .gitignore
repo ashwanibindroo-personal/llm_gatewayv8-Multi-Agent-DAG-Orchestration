@@ -1,0 +1,36 @@
+# ───────── secrets (NEVER commit) ─────────
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# ───────── python ─────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ───────── runtime / ephemeral agent state ─────────
+**/state/sessions/
+**/state/index.faiss
+**/state/index_ids.json
+**/state/memory.json
+**/state/artifacts/
+*.db
+usage.json
+_gateway_run.*
+*.tmp
+
+# ───────── reference copy of the Session 7 gateway (not part of this submission) ─────────
+_session7_reference/
+
+# ───────── OS / editor junk ─────────
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

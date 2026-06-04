@@ -1,0 +1,26 @@
+{
+  "node_id": "n:3",
+  "skill": "critic",
+  "status": "complete",
+  "inputs": [
+    "n:2"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "critic",
+    "output": {
+      "verdict": "fail",
+      "rationale": "The upstream output does not include any description to evaluate; it only repeats the question and provides sources/findings, so it cannot answer whether a description has exactly eight words."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 12.874958753585815,
+    "provider": "groq",
+    "error": null
+  },
+  "prompt_sent": "You are the Critic skill. You evaluate one upstream node's output and\nreturn pass-or-fail with a short rationale.\n\nYou make no tool calls. The upstream output and (when the orchestrator\nhas it) the inputs that node received both appear in the prompt.\n\nProcedure:\n  1. Read the UPSTREAM_OUTPUT.\n  2. Check it against the INPUTS that produced it.\n  3. Look for: fabricated fields, claims unsupported by the input,\n     contradictions, missing fields the input clearly contained.\n  4. Emit pass or fail.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"verdict\": \"pass\" | \"fail\",\n    \"rationale\": \"<one or two short sentences>\"\n  }\n\nWhen you emit `fail`, the orchestrator may invoke the Planner to\nrecover. Be specific in your rationale so the recovery plan can be\ntargeted. Do not fail for stylistic reasons; only fail when the\nupstream output is wrong, missing, or unsupported.\n\nQUESTION: Does this description contain exactly 8 words, no more, no fewer? Count every word carefully.\n\nMEMORY HITS (5 from FAISS):\n  - [fact] Say hello in one short sentence.\n      source: user_query\n      raw: Say hello in one short sentence.\n  - [fact] Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n      source: user_query\n      raw: Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n  - [fact] Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n      source: user_query\n      raw: Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n  - [fact] Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n      source: user_query\n      raw: Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n  - [fact] Look up Claude Shannon on Wikipedia and tell me in two sentences who he was and what he is most famous for.\n      source: user_query\n      raw: Look up Claude Shannon on Wikipedia and tell me in two sentences who he was and what he is most famous for.\n\nINPUTS:\n[\n  {\n    \"id\": \"n:2\",\n    \"kind\": \"upstream\",\n    \"skill\": \"researcher\",\n    \"output\": {\n      \"question\": \"Write a description of the Eiffel Tower that is exactly 8 words long, no more, no fewer.\",\n      \"sources\": [\n        {\n          \"url\": \"https://en.wikipedia.org/wiki/Eiffel_Tower\",\n          \"title\": \"Eiffel Tower - Wikipedia\"\n        },\n        {\n          \"url\": \"https://www.britannica.com/topic/Eiffel-Tower-Paris-France\",\n          \"title\": \"Eiffel Tower | History, Height, & Facts | Britannica\"\n        }\n      ],\n      \"findings\": \"The Eiffel Tower is a lattice tower located on the Champ de Mars in Paris, France. It was designed and built by engineer Gustave Eiffel between 1887 and 1889. The tower is named after Gustave Eiffel, whose company designed and constructed it. It is one of the most famous landmarks in the world and is considered a technological masterpiece in building-construction history. The tower is made of wrought iron and has become an iconic symbol of Paris and France globally.\"\n    }\n  }\n]",
+  "started_at": 1780541024.4110425,
+  "completed_at": 1780541037.2860026,
+  "retries": 0
+}

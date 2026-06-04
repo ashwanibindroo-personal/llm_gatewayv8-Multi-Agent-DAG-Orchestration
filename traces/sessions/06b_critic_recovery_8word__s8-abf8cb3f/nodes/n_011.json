@@ -1,0 +1,33 @@
+{
+  "node_id": "n:11",
+  "skill": "distiller",
+  "status": "complete",
+  "inputs": [
+    "n:10"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "distiller",
+    "output": {
+      "fields": {
+        "location": "Paris, France",
+        "year_built": "1887–1889",
+        "designer": "Gustave Eiffel",
+        "purpose": "Architectural marvel and technological masterpiece in building-construction history",
+        "height": "300 metres",
+        "significance": "First human-made structure to surpass 200m and 300m heights; tallest structure in the world for 41 years (1889–1930); symbol of Paris and French innovation"
+      },
+      "rationale": "Location, year built, designer, purpose, height, and significance all extracted from the Researcher node's findings (source: https://en.m.wikipedia.org/wiki/Eiffel_Tower and Britannica). Memory hits contain unrelated queries and do not support any Eiffel Tower facts."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 7.859054088592529,
+    "provider": "anthropic",
+    "error": null
+  },
+  "prompt_sent": "You are the Distiller skill. You receive raw text (typically the\n`findings` of one or more Researcher nodes, or the `chunks` of a\nRetriever node) and produce a small structured record.\n\nYou make no tool calls. You do no web access. Everything you need is\nalready in the prompt under INPUTS.\n\nProcedure:\n  1. Identify what fields the user's question implies (people, dates,\n     numbers, comparisons, percentages, attributions).\n  2. Pull those fields out of the inputs.\n  3. Emit a compact JSON record. Fields with no evidence in the inputs\n     are omitted, not made up.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"fields\": { \"<field_name>\": \"<value>\", ... },\n    \"rationale\": \"<one short sentence saying which input supports each field>\"\n  }\n\nNotes:\n  - The fields dictionary is the load-bearing output; downstream\n    Formatter nodes read it.\n  - When the question is a comparison (`fastest growing`, `largest`),\n    emit a `comparison` key with `winner: <id>` and `reason: <short>`.\n  - When the question's evidence is missing, set `fields: {}` and put\n    the gap in `rationale`. Do not invent.\n\nA Critic node may run after you. Its evaluation will fail if you\ninvented fields or made claims unsupported by the inputs.\n\nQUESTION: Extract the most essential facts about the Eiffel Tower (location, year built, purpose, significance).\n\nMEMORY HITS (5 from FAISS):\n  - [fact] Say hello in one short sentence.\n      source: user_query\n      raw: Say hello in one short sentence.\n  - [fact] Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n      source: user_query\n      raw: Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n  - [fact] Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n      source: user_query\n      raw: Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n  - [fact] Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n      source: user_query\n      raw: Find the current populations of London, Paris, and Berlin, and tell me which two are closest in size.\n  - [fact] Look up Claude Shannon on Wikipedia and tell me in two sentences who he was and what he is most famous for.\n      source: user_query\n      raw: Look up Claude Shannon on Wikipedia and tell me in two sentences who he was and what he is most famous for.\n\nINPUTS:\n[\n  {\n    \"id\": \"n:10\",\n    \"kind\": \"upstream\",\n    \"skill\": \"researcher\",\n    \"output\": {\n      \"question\": \"What is the Eiffel Tower? Provide key facts about its structure, history, and significance.\",\n      \"sources\": [\n        {\n          \"url\": \"https://en.m.wikipedia.org/wiki/Eiffel_Tower\",\n          \"title\": \"Eiffel Tower - Wikipedia\"\n        },\n        {\n          \"url\": \"https://www.britannica.com/topic/Eiffel-Tower-Paris-France\",\n          \"title\": \"Eiffel Tower | History, Height, & Facts | Britannica\"\n        }\n      ],\n      \"findings\": \"The Eiffel Tower is a wrought-iron structure located in Paris, France, and is one of the most famous landmarks in the world. It was designed and built between 1887 and 1889 by Gustave Eiffel, who created it as both an architectural marvel and a technological masterpiece in building-construction history. The tower stands 300 metres tall and was the first human-made structure to surpass the 200-metre and 300-metre marks in height. Upon its completion, it became the tallest structure in the world, holding this title for 41 years until the Chrysler Building was finished in New York City in 1930. The tower represents a bold engineering achievement and remains a symbol of Paris and French innovation.\"\n    }\n  }\n]",
+  "started_at": 1780541321.7647533,
+  "completed_at": 1780541329.6238077,
+  "retries": 0
+}

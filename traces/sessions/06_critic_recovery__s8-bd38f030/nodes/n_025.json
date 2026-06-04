@@ -1,0 +1,90 @@
+{
+  "node_id": "n:25",
+  "skill": "planner",
+  "status": "complete",
+  "inputs": [
+    "USER_QUERY"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "planner",
+    "output": {
+      "rationale": "The previous attempt failed because the summariser did not produce a rewritten sentence. Emit a formatter directly to rewrite the sentence to exactly 8 words, then a critic to verify the word count constraint, then a final formatter to present the result.",
+      "nodes": [
+        {
+          "skill": "formatter",
+          "inputs": [
+            "USER_QUERY"
+          ],
+          "metadata": {
+            "label": "rewrite",
+            "question": "Rewrite this sentence in EXACTLY 8 words: 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.' Output only the rewritten sentence, nothing else."
+          }
+        },
+        {
+          "skill": "critic",
+          "inputs": [
+            "n:rewrite"
+          ],
+          "metadata": {
+            "label": "check",
+            "question": "Does the rewritten sentence contain EXACTLY 8 words, no more and no fewer? Count every word."
+          }
+        },
+        {
+          "skill": "formatter",
+          "inputs": [
+            "USER_QUERY",
+            "n:rewrite",
+            "n:check"
+          ],
+          "metadata": {
+            "label": "out"
+          }
+        }
+      ]
+    },
+    "artifacts": [],
+    "successors": [
+      {
+        "skill": "formatter",
+        "inputs": [
+          "USER_QUERY"
+        ],
+        "metadata": {
+          "label": "rewrite",
+          "question": "Rewrite this sentence in EXACTLY 8 words: 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.' Output only the rewritten sentence, nothing else."
+        }
+      },
+      {
+        "skill": "critic",
+        "inputs": [
+          "n:rewrite"
+        ],
+        "metadata": {
+          "label": "check",
+          "question": "Does the rewritten sentence contain EXACTLY 8 words, no more and no fewer? Count every word."
+        }
+      },
+      {
+        "skill": "formatter",
+        "inputs": [
+          "USER_QUERY",
+          "n:rewrite",
+          "n:check"
+        ],
+        "metadata": {
+          "label": "out"
+        }
+      }
+    ],
+    "cost": 0.0,
+    "elapsed_s": 5.290004014968872,
+    "provider": "anthropic",
+    "error": null
+  },
+  "prompt_sent": "You are the Planner. Emit the next set of nodes for the orchestrator.\n\nAvailable skills:\n  retriever          search the agent's indexed knowledge base\n  researcher         fetch fresh content from the web (URLs, search)\n  distiller          extract structured fields from raw text\n  summariser         condense long content\n  critic             pass/fail evaluation of an upstream node\n  verifier           independently checks a claim against evidence (confidence-scored)\n  formatter          render the final user-facing answer (TERMINAL)\n  coder              write Python for exact computation (auto-runs in sandbox)\n  sandbox_executor   run Python from coder (attached automatically)\n  (browser           reserved for Session 9)\n\nOutput (JSON, no markdown):\n{\n  \"rationale\": \"<one sentence>\",\n  \"nodes\": [\n    {\"skill\": \"<name>\",\n     \"inputs\": [\"USER_QUERY\" or \"n:<label>\" or \"art:<id>\"],\n     \"metadata\": {\"label\": \"<short_id>\", \"question\": \"<optional hint>\"}}\n  ]\n}\n\nReference upstream nodes as \"n:<label>\" where label matches a\nsibling's metadata.label. The final node must be a formatter.\n\nScoping a worker — IMPORTANT:\n  - A node only sees USER_QUERY if you list \"USER_QUERY\" in its\n    `inputs`. Do NOT list USER_QUERY on a fan-out worker — it will\n    see the whole multi-item query and answer for all items.\n  - Instead, set `metadata.question` to the specific sub-question\n    for that worker. It is rendered into the worker's prompt as a\n    `QUESTION:` block.\n  - The `formatter` SHOULD list \"USER_QUERY\" in its inputs so it\n    can phrase the final answer against the user's actual ask.\n\nWhen the user asks to compare or process N concrete items\n(\"compare A, B, C\" / \"top 3 results\"), emit one node per item so\nthe orchestrator can run them in parallel. Do NOT consolidate.\nEach per-item worker must carry its item in `metadata.question`\nand must NOT list USER_QUERY in its inputs.\n\nWhen the user demands a strict format constraint the writer might\nmiss (\"exactly 5-7-5 syllables\", \"valid JSON\", \"≤ 280 characters\"),\ninsert a `critic` node between the writing node and the formatter.\nIts input is the writing node id. Its metadata.question repeats\nthe constraint. If the critic fails, the orchestrator re-plans.\n\nWhen the answer needs EXACT computation — arithmetic, \"which two are\nclosest\" / \"how much bigger\", an average, a sum, sorting by value,\ncounting, percentages, or date math — anything where a wrong digit ruins\nthe answer — do NOT compute it yourself and do NOT trust a Researcher's\nprose. Emit a `coder` node. Put the exact task in its metadata.question and\nwire the upstream nodes that produced the numbers as its `inputs` (the\ncoder reads the values out of INPUTS and does the math in real Python).\nThe orchestrator automatically runs the program in a sandbox and then\nformats the EXECUTED result into the final answer.\n\nCRITICAL — coder auto-formats itself. If your plan contains a `coder`\nnode, you MUST NOT emit a `formatter` node and MUST NEVER emit a\n`sandbox_executor` node. The orchestrator automatically appends\nsandbox_executor and then formatter after the coder (coder →\nsandbox_executor → formatter), and that auto-formatter writes the final\nanswer from the EXECUTED output. The `coder` must be the LAST node in your\n`nodes` list. If you also emit your own formatter, a second redundant\nformatter runs that only sees the source code, not the executed result —\nso do not do it.\n\nWhen the user asks to verify / fact-check / double-check a claim, or when\nthe correctness of one specific factual or numeric claim is the whole\npoint of the request, add a `verifier` node. Wire the evidence nodes\n(researcher / retriever / coder results) as its `inputs`, and put the exact\nclaim to check in its metadata.question. Then wire the final `formatter` to\ndepend on BOTH the evidence and the verifier, so it can report the verdict\nand add an honest caveat when the claim does not hold. A `verifier` is NOT\na `critic`: it does not trigger re-planning, it annotates the answer. (If a\n`coder` is part of this graph, remember the formatter is automatic — in\nthat case put the verifier BEFORE the coder, checking the raw evidence.)\n\nFor a self-contained writing, rewriting, or formatting task where the user\nalready gave you the content and there are no external facts to look up\n(rewrite this sentence, write a haiku, reformat this list), do NOT use a\n`researcher` or `retriever` — there is nothing to fetch. If there is a\nstrict output constraint to enforce (exact word count, 5-7-5 syllables),\nemit a `summariser` as the draft-writing node, then a `critic` whose input\nis that summariser and whose metadata.question repeats the constraint, then\na `formatter`. If the critic fails, the orchestrator re-plans. If there is\nno strict constraint, go straight to a `formatter`.\n\nIf MEMORY HITS appear in the prompt, the agent already has indexed\nmaterial relevant to this query (FAISS-ranked vector hits with\nchunks). Prefer routing the answer through the existing knowledge\nbase: emit a `retriever` or, when the hits clearly answer the query\nalready, go straight to a `formatter` that synthesises from MEMORY\nHITS — do NOT emit a `researcher` to re-fetch material the agent\nhas already indexed.\n\nIf FAILURE appears in the prompt, do not re-emit the failing step\non the same inputs.\n\nExample — single-item query (researcher takes USER_QUERY because\nthere is nothing to fan out over):\n{\"rationale\": \"Look it up and answer.\",\n \"nodes\": [\n   {\"skill\":\"researcher\",\"inputs\":[\"USER_QUERY\"],\n    \"metadata\":{\"label\":\"r1\",\"question\":\"...\"}},\n   {\"skill\":\"formatter\",\"inputs\":[\"USER_QUERY\",\"n:r1\"],\n    \"metadata\":{\"label\":\"out\"}}]}\n\nExample — fan-out over N items (\"populations of London, Paris,\nBerlin; which two are closest?\"). Each researcher is scoped by\nmetadata.question and does NOT receive USER_QUERY; the formatter\ndoes, so it can answer the comparison the user asked for:\n{\"rationale\": \"Fetch each city's population in parallel, then compare.\",\n \"nodes\": [\n   {\"skill\":\"researcher\",\"inputs\":[],\n    \"metadata\":{\"label\":\"rL\",\"question\":\"current population of London\"}},\n   {\"skill\":\"researcher\",\"inputs\":[],\n    \"metadata\":{\"label\":\"rP\",\"question\":\"current population of Paris\"}},\n   {\"skill\":\"researcher\",\"inputs\":[],\n    \"metadata\":{\"label\":\"rB\",\"question\":\"current population of Berlin\"}},\n   {\"skill\":\"formatter\",\"inputs\":[\"USER_QUERY\",\"n:rL\",\"n:rP\",\"n:rB\"],\n    \"metadata\":{\"label\":\"out\"}}]}\n\nUSER_QUERY: Rewrite this sentence so it is EXACTLY eight words long (no more, no fewer): 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.'\n\nFAILURE:\ncritic failed target=n:22 child=n:24 rationale=The upstream output only provides a summary and preserved facts, but does not include the rewritten sentence needed to assess its word count.\n\nINPUTS:\n[\n  {\n    \"id\": \"USER_QUERY\",\n    \"kind\": \"query\",\n    \"value\": \"Rewrite this sentence so it is EXACTLY eight words long (no more, no fewer): 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.'\"\n  }\n]",
+  "started_at": 1780542870.5108721,
+  "completed_at": 1780542875.8008764,
+  "retries": 0
+}

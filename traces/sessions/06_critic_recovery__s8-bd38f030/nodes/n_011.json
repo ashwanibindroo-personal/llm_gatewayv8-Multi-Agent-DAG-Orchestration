@@ -1,0 +1,26 @@
+{
+  "node_id": "n:11",
+  "skill": "critic",
+  "status": "complete",
+  "inputs": [
+    "n:10"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "critic",
+    "output": {
+      "verdict": "fail",
+      "rationale": "The upstream output does not include any rewritten sentence, so it cannot confirm whether a sentence of exactly eight words was produced."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 3.9818568229675293,
+    "provider": "groq",
+    "error": null
+  },
+  "prompt_sent": "You are the Critic skill. You evaluate one upstream node's output and\nreturn pass-or-fail with a short rationale.\n\nYou make no tool calls. The upstream output and (when the orchestrator\nhas it) the inputs that node received both appear in the prompt.\n\nProcedure:\n  1. Read the UPSTREAM_OUTPUT.\n  2. Check it against the INPUTS that produced it.\n  3. Look for: fabricated fields, claims unsupported by the input,\n     contradictions, missing fields the input clearly contained.\n  4. Emit pass or fail.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"verdict\": \"pass\" | \"fail\",\n    \"rationale\": \"<one or two short sentences>\"\n  }\n\nWhen you emit `fail`, the orchestrator may invoke the Planner to\nrecover. Be specific in your rationale so the recovery plan can be\ntargeted. Do not fail for stylistic reasons; only fail when the\nupstream output is wrong, missing, or unsupported.\n\nQUESTION: Does the rewritten sentence contain exactly eight words, no more and no fewer?\n\nINPUTS:\n[\n  {\n    \"id\": \"n:10\",\n    \"kind\": \"upstream\",\n    \"skill\": \"summariser\",\n    \"output\": {\n      \"summary\": \"The user requests a rewrite of a sentence about the Eiffel Tower to be exactly eight words long, no more or fewer. The original sentence is: 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.' This is a constraint-based rewriting task where word count is the critical requirement.\",\n      \"preserved_facts\": [\n        \"Task: rewrite a sentence to exactly eight words\",\n        \"Original sentence: 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.'\",\n        \"Constraint: word count must be precisely eight (no more, no fewer)\",\n        \"Subject matter: Eiffel Tower, Paris, France\"\n      ]\n    }\n  }\n]",
+  "started_at": 1780542823.694839,
+  "completed_at": 1780542827.6766963,
+  "retries": 0
+}

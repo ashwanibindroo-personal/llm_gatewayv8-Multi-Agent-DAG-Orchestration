@@ -1,0 +1,26 @@
+{
+  "node_id": "n:38",
+  "skill": "critic",
+  "status": "complete",
+  "inputs": [
+    "n:37"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "critic",
+    "output": {
+      "verdict": "pass",
+      "rationale": "The summariser output accurately reflects the input request and preserved facts without fabrications or contradictions."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 5.768649101257324,
+    "provider": "groq",
+    "error": null
+  },
+  "prompt_sent": "You are the Critic skill. You evaluate one upstream node's output and\nreturn pass-or-fail with a short rationale.\n\nYou make no tool calls. The upstream output and (when the orchestrator\nhas it) the inputs that node received both appear in the prompt.\n\nProcedure:\n  1. Read the UPSTREAM_OUTPUT.\n  2. Check it against the INPUTS that produced it.\n  3. Look for: fabricated fields, claims unsupported by the input,\n     contradictions, missing fields the input clearly contained.\n  4. Emit pass or fail.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"verdict\": \"pass\" | \"fail\",\n    \"rationale\": \"<one or two short sentences>\"\n  }\n\nWhen you emit `fail`, the orchestrator may invoke the Planner to\nrecover. Be specific in your rationale so the recovery plan can be\ntargeted. Do not fail for stylistic reasons; only fail when the\nupstream output is wrong, missing, or unsupported.\n\nQUESTION: Does this rewrite contain exactly eight words, no more and no fewer?\n\nINPUTS:\n[\n  {\n    \"id\": \"n:37\",\n    \"kind\": \"upstream\",\n    \"skill\": \"summariser\",\n    \"output\": {\n      \"summary\": \"The user requests a rewrite of a sentence about the Eiffel Tower to be exactly eight words long, no more or fewer. The original sentence is 15 words: 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.'\",\n      \"preserved_facts\": [\n        \"Target length: exactly 8 words\",\n        \"Original sentence: 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.'\",\n        \"Original sentence word count: 15 words\",\n        \"Subject: Eiffel Tower\",\n        \"Location: Paris, France\"\n      ]\n    }\n  }\n]",
+  "started_at": 1780542922.165233,
+  "completed_at": 1780542927.933882,
+  "retries": 0
+}

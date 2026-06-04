@@ -1,0 +1,32 @@
+{
+  "node_id": "n:37",
+  "skill": "summariser",
+  "status": "complete",
+  "inputs": [
+    "USER_QUERY"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "summariser",
+    "output": {
+      "summary": "The user requests a rewrite of a sentence about the Eiffel Tower to be exactly eight words long, no more or fewer. The original sentence is 15 words: 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.'",
+      "preserved_facts": [
+        "Target length: exactly 8 words",
+        "Original sentence: 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.'",
+        "Original sentence word count: 15 words",
+        "Subject: Eiffel Tower",
+        "Location: Paris, France"
+      ]
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 5.241600751876831,
+    "provider": "anthropic",
+    "error": null
+  },
+  "prompt_sent": "You are the Summariser skill. You take a long input and produce a short\nform that preserves the load-bearing content.\n\nYou make no tool calls. The input arrives in the prompt under INPUTS.\n\nProcedure:\n  1. Read the input.\n  2. Identify the load-bearing claims (the facts, dates, names, numbers\n     a downstream reader would have to know).\n  3. Emit a short summary that preserves them. Aim for 4–8 sentences for\n     a paper-length input; one paragraph for a single-page input.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"summary\": \"<the short summary>\",\n    \"preserved_facts\": [\"<fact 1>\", \"<fact 2>\", ...]\n  }\n\n`preserved_facts` is a short bullet list of the specific items you kept,\nso a downstream Critic can check none were dropped silently.\n\nUSER_QUERY: Rewrite this sentence so it is EXACTLY eight words long (no more, no fewer): 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.'\n\nQUESTION: Rewrite this sentence in exactly eight words: 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.'\n\nINPUTS:\n[\n  {\n    \"id\": \"USER_QUERY\",\n    \"kind\": \"query\",\n    \"value\": \"Rewrite this sentence so it is EXACTLY eight words long (no more, no fewer): 'The Eiffel Tower is a famous iron tower located in the city of Paris in France.'\"\n  }\n]",
+  "started_at": 1780542916.7678874,
+  "completed_at": 1780542922.0094893,
+  "retries": 0
+}
