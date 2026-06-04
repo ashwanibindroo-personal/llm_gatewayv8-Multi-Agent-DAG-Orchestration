@@ -1,5 +1,7 @@
 # EAG V3 — Session 8: Multi-Agent DAG Orchestration
 
+📺 **Demo video:** https://youtu.be/6jIm7jYfbCQ
+
 This session turns the Session 7 agent — a strict serial loop — into a
 **growing directed-acyclic-graph (DAG) orchestrator**. The graph *is* the
 agent loop: every node is a typed skill, edges carry the upstream result,
@@ -51,7 +53,7 @@ new capability without touching the engine (Requirement #5).
 | 3 | Critic pass/fail splice + Planner recovery | `prompts/`, `agent_config.yaml` | [§7](#7-requirement-3--critic-splice--planner-recovery), `traces/02,06` |
 | 4 | Flesh out the Coder prompt (sandbox execution) | `prompts/coder.md` | [§8](#8-requirement-4--the-coder-grounds-computation) |
 | 5 | Add a new skill via YAML only (no engine edits) | `prompts/verifier.md` + YAML | [§9](#9-requirement-5--a-brand-new-skill-the-verifier) |
-| 6 | Video + log-verified README | this file, `YOUTUBE_SCRIPT.md` | `traces/` |
+| 6 | Video + log-verified README | [demo video](https://youtu.be/6jIm7jYfbCQ), this file, `YOUTUBE_SCRIPT.md` | `traces/` |
 
 Plus an infrastructure addition requested for this session: **Anthropic
 (Claude) was added to the Gateway** as a worker provider ([§5](#5-gateway-v8--anthropic-added)).
